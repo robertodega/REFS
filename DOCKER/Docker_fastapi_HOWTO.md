@@ -71,13 +71,15 @@
 - compose.yml
 
       services:
-        fastapi:
-          build: .
+        <PROJECT_NAME>:
           image: <PROJECT_NAME>:1.0.0
           container_name: <PROJECT_NAME>
+          build:
+            context: .
+            dockerfile: Dockerfile
 
           ports:
-            - "127.0.0.1:8000:8000"
+            - "8100:8100"
       
           env_file:
             - .env
@@ -122,6 +124,16 @@
       > docker tag <APP_NAME>:<APP_VERSION> bakeka:latest         #     docker tag as latest
       > docker save -o <APP_NAME>_DOCKER.tar <APP_NAME>:latest    #     <APP_NAME>_DOCKER.tar will contain docker project image
 
+# Docker image run
+
+      - run container
+            > docker start bakeka
+
+      - delete container & run from scratch
+            > docker rm <CONTAINER_NAMES>
+            > docker compose up -d --build
+            > docker compose ps
+
 # Docker image import & run
 
       > docker load -i bakeka.tar                                 #     image load
@@ -139,6 +151,7 @@
 
 - Docker null containers/images removal
 
-      docker container prune    # <none> container
-      docker image prune        # <none> images
-      docker image prune -a     # unused images
+      docker compose down     # stop & remove container
+      docker container prune  # <none> container
+      docker image prune      # <none> images
+      docker image prune -a   # unused images
