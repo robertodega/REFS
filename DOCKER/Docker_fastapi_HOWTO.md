@@ -71,24 +71,24 @@
 - compose.yml
 
       services:
-            fastapi:
-                  build: .
-                  image: <PROJECT_NAME>:1.0.0
-                  container_name: <PROJECT_NAME>
+        fastapi:
+          build: .
+          image: <PROJECT_NAME>:1.0.0
+          container_name: <PROJECT_NAME>
 
-                  ports:
-                        - "127.0.0.1:8000:8000"
-                  
-                  env_file:
-                        - .env
-                  
-                  restart: unless-stopped
+          ports:
+            - "127.0.0.1:8000:8000"
+      
+          env_file:
+            - .env
+      
+          restart: unless-stopped
 
-                  volumes:
-                        - app_data:/app/data
+          volumes:
+            - app_data:/app/data
 
       volumes:
-            app_data:
+        app_data:
 
 - .dockerignore
 
@@ -111,15 +111,21 @@
       async def health():
             return {"status": "ok"}
 
-# Docker image preparation & buld
+# Docker image preparation & build
 
       > cd <PROJECT_NAME>
-      > docker compose up -d --build                        #     docker build
-      > docker compose ps                                   #     container check
-      > docker compose logs -f                              #     log check
-      > Invoke-RestMethod http://localhost:8000/health      #     endpoints check
-      > docker images                                       #     docker images list
-      > docker save -o <APP_NAME>.tar <APP_NAME>:latest     #     <APP_NAME>.tar will contain docker project image
+      > docker compose up -d --build                              #     docker build
+      > docker compose ps                                         #     container check
+      > docker compose logs -f                                    #     log check
+      > Invoke-RestMethod http://localhost:8000/health            #     endpoints check
+      > docker images                                             #     docker images list
+      > docker tag <APP_NAME>:<APP_VERSION> bakeka:latest         #     docker tag as latest
+      > docker save -o <APP_NAME>_DOCKER.tar <APP_NAME>:latest    #     <APP_NAME>_DOCKER.tar will contain docker project image
+
+# Docker image import & run
+
+      > docker load -i bakeka.tar                                 #     image load
+      > docker images                                             #     image check
 
 # Docker utils
 
